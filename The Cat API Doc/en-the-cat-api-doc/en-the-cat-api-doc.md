@@ -120,10 +120,10 @@ This endpoint **fetches** all images uploaded to your account via `/images/uploa
 Filter the results using the `query` parameters below:
 
 | Parameter | Description | Type | Required |
-|------------|--------------------|------|-------- ----|
+| :--- | :--- | :--- | :--- |
 | `limit` | Number of results to return. The maximum value is 25. The default is 1. | `integer` | Yes |
-| `mime_types` | The image types to return: .gif, .jpg, or .png. Returns all types by default. | `string` delimited by commas. | No |
-| `order` | Return order: RANDOM, ASC, or DESC. The default is RANDOM. | `string` | No |
+| `mime_types` | The image types to return: `.gif`, `.jpg`, or `.png`. Returns all types by default. | `string` delimited by commas. | No |
+| `order` | Return order: `RANDOM`, `ASC`, or `DESC`. The default is `RANDOM`. | `string` | No |
 
 ### **Example of _request_ with parameters `limit` 25 and `order` ASC:**
 
