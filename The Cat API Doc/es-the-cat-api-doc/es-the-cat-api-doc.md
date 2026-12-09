@@ -9,18 +9,18 @@ Con The Cat API, puedes:
 2. **Buscar** imágenes por ID;
 3. **Eliminar** imágenes.
 
-⚠️ _Las imágenes que no sean de gatos o que sean inapropiadas son rechazadas_. El objeto `images` representa las fotos de gatos enviadas.
+⚠️ _Las imágenes que no sean de gatos o que resulten inapropiadas son rechazadas_. El objeto `images` representa las fotos de gatos enviadas.
 
 # Requisitos previos
 
 - Regístrate en [https://thecatapi.com/signup](https://thecatapi.com/signup) para recibir tu clave de API por correo electrónico.
-- Informa la clave de API en el encabezado de las llamadas a través de la variable `x-api-key`.
-- Utiliza la ruta [https://api.thecatapi.com/v1](https://api.thecatapi.com/v1) en las llamadas.
+- Indica la clave de API en la cabecera de las llamadas mediante la variable `x-api-key`.
+- Usa la ruta [https://api.thecatapi.com/v1](https://api.thecatapi.com/v1) en las llamadas.
 
 # Endpoints
 
 >
-> Consulta a continuación cada endpoint, sus formas de solicitud y ejemplos de _respuestas_.
+> Revisa a continuación cada endpoint, sus formas de solicitud y ejemplos de _respuestas_.
 
 ## POST
 
