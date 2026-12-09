@@ -1,3 +1,4 @@
+```markdown
 # The-Cat-API-DOC
 
 >
@@ -24,7 +25,7 @@ Con The Cat API, puedes:
 
 ## POST
 
-🐱 **`POST / Images / Upload`** `https://api.thecatapi.com/v1/images/upload`
+🐱 **`POST / Images / Upload`** `[https://api.thecatapi.com/v1/images/upload](https://api.thecatapi.com/v1/images/upload)`
 
 Este endpoint **inserta** una nueva imagen en el sistema cargando un archivo de imagen de gato **válido**, como:
 
@@ -41,3 +42,88 @@ Este endpoint **inserta** una nueva imagen en el sistema cargando un archivo de 
 
 
 ### **Ejemplo de solicitud:**
+
+```
+curl --location --request POST 'https://api.thecatapi.com/v1/images/upload' \
+--header 'x-api-key: live_g6EUZSGbkMsKSuQm1OyWDVeLrLSnoCMcps2f7BMcDq6Alt2Y9Z606aj1uF6sPF35' \
+--form 'file=@"iQzJdW8Ds/Mia.jpg"'
+```
+
+![Mia](https://user-images.githubusercontent.com/105396649/207432035-c638a387-f243-4983-8af5-fcf7e0c94011.jpg)
+
+😻 El código de respuesta `201 Created` indica que el registro de la imagen se creó correctamente. Devuelve un JSON que incluye el nuevo ID.
+
+### **Ejemplo de _cuerpo de respuesta_:**
+
+``` json
+{
+    "id": "RyOzgrhxk",    
+    "url": "https://cdn2.thecatapi.com/images/RyOzgrhxk.jpg",   
+    "width": 1047,    
+    "height": 647,    
+    "original_filename": "Mia.jpg",    
+    "pending": 0,    
+    "approved": 1  
+}
+```
+
+### **Respuestas de error:**
+
+-  `400 Bad request` Datos de archivo no válidos. Verifica que estés enviando el formato formdata.append('file', ...} format'.
+
+-  `400 Bad request` Classifcation failed: correct animal found.
+
+-  `401 Unauthorized` No autorizado.
+
+-  `500 Internal Server Error` Error interno del servidor. 
+
+## GET por ID
+
+🐱 **`GET /images/{image_id}`** `[https://api.thecatapi.com/v1/images/](https://api.thecatapi.com/v1/images/){{image_id}}`
+
+Este endpoint **obtiene** la imagen correspondiente al **_parámetro de ruta_** `image_id`.
+
+### **Ejemplo de solicitud:**
+
+```
+curl --location --request GET 'https://api.thecatapi.com/v1/images/6qmirugX0' \
+--header 'x-api-key: live_g6EUZSGbkMsKSuQm1OyWDVeLrLSnoCMcps2f7BMcDq6Alt2Y9Z606aj1uF6sPF35'
+```
+
+![Mia2](https://user-images.githubusercontent.com/105396649/207641262-48edba35-f423-4835-84ce-7f9109237485.jpg)
+
+😻 El código de respuesta `200 OK` indica que la consulta se ejecutó con éxito. Devuelve un JSON con toda la información de la imagen.
+
+### **Ejemplo de _cuerpo de respuesta_:**
+
+``` json
+
+{
+    "id": "6qmirugX0",
+    "url": "https://cdn2.thecatapi.com/images/6qmirugX0.jpg",
+    "width": 1047,
+    "height": 647,
+    "sub_id": null
+}
+
+```
+
+### **Respuesta de error:**
+
+- `400 Bad request` No se pudo encontrar una imagen que coincida con el 'id' xxxxx pasado. En caso de que el `image_id` introducido sea incorrecto.
+
+## GET tus imágenes subidas 
+
+🐱 **`GET /images`** `[https://api.thecatapi.com/v1/images](https://api.thecatapi.com/v1/images)`
+
+Este endpoint **obtiene** todas las imágenes subidas a tu cuenta mediante `/images/upload`.
+
+Filtra los resultados usando los parámetros de `query` a continuación:
+
+| Parámetro | Descripción | Tipo | Obligatorio |
+|------------|--------------------|------|-------- ----|
+| `limit` | Cantidad de resultados a devolver. El valor máximo es 25. El valor por defecto es 1. | `integer` | Sí |
+| `mime_types` | Los tipos de imagen a devolver: .gif, .jpg o .png. Devuelve todos los tipos por defecto. | `string` delimitado por comas. | No |
+| `order` | Orden de devolución: RANDOM, ASC o DESC. El valor por defecto es RANDOM. | `string` | No |
+
+### **Ejemplo de _solicitud_ con parámetros `limit` 25 y `order` ASC:**
