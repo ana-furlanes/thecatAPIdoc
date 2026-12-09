@@ -1,4 +1,3 @@
-```markdown
 # The-Cat-API-DOC
 
 >
