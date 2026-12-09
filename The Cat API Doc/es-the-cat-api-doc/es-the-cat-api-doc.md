@@ -172,6 +172,7 @@ Este endpoint **elimina** la imagen correspondiente al parámetro `image_id` pas
 curl --location --request DELETE '[https://api.thecatapi.com/v1/images/FBqMvFgx5](https://api.thecatapi.com/v1/images/FBqMvFgx5)' \
 --header 'x-api-key: live_g6EUZSGbkMsKSuQm1OyWDVeLrLSnoCMcps2f7BMcDq6Alt2Y9Z606aj1uF6sPF35'
 ```
+<img width="694" height="335" alt="image" src="https://github.com/user-attachments/assets/e50cbffc-7eae-4509-be1b-7fb0ed9b0506" />
 
 😻 El código de respuesta `204 No Content` indica que la eliminación se realizó con éxito. Devuelve un JSON vacío.
 
