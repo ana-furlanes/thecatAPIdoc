@@ -111,64 +111,22 @@ curl --location --request GET 'https://api.thecatapi.com/v1/images/6qmirugX0' \
 
 - `400 Bad request` No se pudo encontrar una imagen que coincida con el 'id' xxxxx pasado. En caso de que el `image_id` introducido sea incorrecto.
 
-## GET tus imágenes subidas 
+## GET tus imágenes subidas
 
-🐱 **`GET /images`** `[https://api.thecatapi.com/v1/images](https://api.thecatapi.com/v1/images)`
+🐱 **`GET /images`** [`https://api.thecatapi.com/v1/images`](https://api.thecatapi.com/v1/images)
 
 Este endpoint **obtiene** todas las imágenes subidas a tu cuenta mediante `/images/upload`.
 
 Filtra los resultados usando los parámetros de `query` a continuación:
 
 | Parámetro | Descripción | Tipo | Obligatorio |
-|------------|--------------------|------|-------- ----|
+| :--- | :--- | :--- | :--- |
 | `limit` | Cantidad de resultados a devolver. El valor máximo es 25. El valor por defecto es 1. | `integer` | Sí |
-| `mime_types` | Los tipos de imagen a devolver: .gif, .jpg o .png. Devuelve todos los tipos por defecto. | `string` delimitado por comas. | No |
-| `order` | Orden de devolución: RANDOM, ASC o DESC. El valor por defecto es RANDOM. | `string` | No |
+| `mime_types` | Los tipos de imagen a devolver: `.gif`, `.jpg` o `.png`. Devuelve todos los tipos por defecto. | `string` delimitado por comas. | No |
+| `order` | Orden de devolución: `RANDOM`, `ASC` o `DESC`. El valor por defecto es `RANDOM`. | `string` | No |
 
 ### **Ejemplo de _solicitud_ con parámetros `limit` 25 y `order` ASC:**
 
+```bash
 curl --location --request GET '[https://api.thecatapi.com/v1/images?limit=25&order=ASC](https://api.thecatapi.com/v1/images?limit=25&order=ASC)' \
 --header 'x-api-key: live_g6EUZSGbkMsKSuQm1OyWDVeLrLSnoCMcps2f7BMcDq6Alt2Y9Z606aj1uF6sPF35'
-
-### **Ejemplo de cuerpo de respuesta:**
-
-[
-    {
-        "breeds": [],
-        "id": "RyOzgrhxk",
-        "url": "[https://cdn2.thecatapi.com/images/RyOzgrhxk.jpg](https://cdn2.thecatapi.com/images/RyOzgrhxk.jpg)",
-        "width": 1047,
-        "height": 647,
-        "sub_id": null,
-        "created_at": "2022-12-13T16:43:59.000Z",
-        "original_filename": "Mia.jpg",
-        "breed_ids": null
-    },
-    {
-        "breeds": [],
-        "id": "6qmirugX0",
-        "url": "[https://cdn2.thecatapi.com/images/6qmirugX0.jpg](https://cdn2.thecatapi.com/images/6qmirugX0.jpg)",
-        "width": 1047,
-        "height": 647,
-        "sub_id": null,
-        "created_at": "2022-12-14T13:13:49.000Z",
-        "original_filename": "081E825A-1D2D-49C4-A659-818CC053E421.jpeg",
-        "breed_ids": null
-    }
-]
-
-## DELETE una imagen específica
-
-🐱 DELETE /images/{image_id} https://api.thecatapi.com/v1/images/{{image_id}}
-
-Este endpoint elimina la imagen correspondiente al parámetro image_id pasado como parámetro de path.
-
-### Ejemplo de solicitud:
-
-curl --location --request DELETE '[https://api.thecatapi.com/v1/images/FBqMvFgx5](https://api.thecatapi.com/v1/images/FBqMvFgx5)' \
---header 'x-api-key: live_g6EUZSGbkMsKSuQm1OyWDVeLrLSnoCMcps2f7BMcDq6Alt2Y9Z606aj1uF6sPF35'
-
-😻 El código de respuesta 204 No Content indica que la eliminación se realizó correctamente. Devuelve un JSON vacío.
-
-Respuesta de error:
-400 Bad request INVALID_DATA. En caso de que el image_id se introduzca incorrectamente.
